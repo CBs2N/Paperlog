@@ -1,0 +1,27 @@
+[Unit]
+Description=Paperlog isolated encrypted diary API
+After=network-online.target
+Wants=network-online.target
+
+# 模板文件：<install-dir> / <data-dir> 由 deploy/install-paperlog-native.sh 在安装时替换。
+[Service]
+Type=simple
+User=paperlog
+Group=paperlog
+EnvironmentFile=/etc/paperlog.env
+ExecStart=<install-dir>/bin/paperlog-server
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=<data-dir>
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

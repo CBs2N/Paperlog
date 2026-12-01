@@ -1,0 +1,35 @@
+node_modules/
+target/
+dist/
+*.local
+.DS_Store
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/schemas/
+apps/desktop/src-tauri/gen/android/.gradle/
+apps/desktop/src-tauri/gen/android/**/build/
+apps/desktop/src-tauri/target/
+.toolchains/
+/data/
+*.db
+*.db-shm
+*.db-wal
+test-results/
+playwright-report/
+
+# 本地环境与凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+
+# 本地工具与 IDE
+.idea/
+.vscode/
+*.log
+
+# 本地截图产物（可能含界面内容，不入库）
+screenshots/

@@ -1,0 +1,21 @@
+{
+  "name": "paperlog-crypto-v1",
+  "contract": "C-CRYPTO@1",
+  "description": "Rust 与 WebCrypto 对拍固定向量：相同输入必须产生完全相同的字节。ciphertext_and_tag_base64 为 raw ciphertext 后接 16 字节 tag 的标准 Base64（带填充）。",
+  "pbkdf2": {
+    "algorithm": "PBKDF2-HMAC-SHA256",
+    "password_utf8": "correct horse battery staple",
+    "salt_hex": "000102030405060708090a0b0c0d0e0f",
+    "iterations": 1000,
+    "derived_key_hex": "a69b179e3add3c1e0aaf227a0eb3aa2aa8645ab86fecf6ca00c17512697c719e"
+  },
+  "aes_gcm": {
+    "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce_hex": "101112131415161718191a1b",
+    "plaintext_utf8": "Paperlog 跨端加密",
+    "plaintext_utf8_hex": "50617065726c6f6720e8b7a8e7abafe58aa0e5af86",
+    "aad_ascii": "paperlog:v1:entry",
+    "ciphertext_and_tag_base64": "LZ/oczulVdTqnb+16NLGtl3wq6Gdg5pKDdYADHf2GsGMFSpylA==",
+    "ciphertext_and_tag_hex": "2d9fe8733ba555d4ea9dbfb5e8d2c6b65df0aba19d839a4a0dd6000c77f61ac18c152a7294"
+  }
+}

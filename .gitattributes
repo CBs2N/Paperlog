@@ -1,0 +1,19 @@
+# 统一以 LF 存储与检出，避免跨平台换行符差异
+* text=auto eol=lf
+
+# 二进制文件不做换行符转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.gz binary
+*.pdf binary
+*.jks binary
+*.keystore binary

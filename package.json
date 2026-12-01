@@ -1,0 +1,35 @@
+{
+  "name": "paperlog",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "纸间 Paperlog — 端到端加密的跨端日记应用（Web / 桌面 / 移动端通用）",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @paperlog/web",
+    "dev:all": "node scripts/dev-all.mjs",
+    "dev:server": "cargo run -p paperlog-server",
+    "build": "npm run build --workspace @paperlog/web",
+    "typecheck": "npm run typecheck --workspace @paperlog/web",
+    "preview": "npm run preview --workspace @paperlog/web",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run --config tests/vitest.config.ts",
+    "test:crypto": "node scripts/check-crypto-vector.mjs",
+    "test:e2e": "playwright test",
+    "test:sync": "playwright test tests/e2e/sync-offline.spec.ts",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "node scripts/verify.mjs",
+    "build:desktop": "node scripts/build-desktop.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.20.5",
+    "happy-dom": "^21.0.4",
+    "vitest": "^5.1.2"
+  },
+  "license": "AGPL-3.0-only"
+}
