@@ -18,7 +18,7 @@ DATA_DIR="${DATA_DIR:-$INSTALL_DIR/data}"
 WEB_DIR="${WEB_DIR:-$INSTALL_DIR/web}"
 NGINX_SITE_DIR="${NGINX_SITE_DIR:-/etc/nginx/snippets}"
 SITE_VHOST_CONF="${SITE_VHOST_CONF:-}"
-SERVER_HOST="${SERVER_HOST:-<server-host>}"
+SERVER_HOST="${SERVER_HOST:-}"
 SERVICE_NAME=paperlog
 
 die() { echo "错误：$*" >&2; exit 1; }
@@ -29,6 +29,7 @@ render() {
   sed -e "s|<install-dir>|${INSTALL_DIR}|g" \
       -e "s|<data-dir>|${DATA_DIR}|g" \
       -e "s|<web-dir>|${WEB_DIR}|g" \
+      -e "s|<vendor-dir>|${INSTALL_DIR}/app/vendor|g" \
       "$1"
 }
 
@@ -48,8 +49,10 @@ if [[ ! -x "$cargo_home/bin/cargo" ]]; then
     "$INSTALL_DIR/toolchain/rustup-init" -y --no-modify-path --profile minimal --default-toolchain stable
 fi
 if [[ -f /tmp/paperlog-vendor.tar.gz ]]; then
+  # vendor 目录必须与 tar 包内的顶层目录名一致（默认 vendor/）
   tar -xzf /tmp/paperlog-vendor.tar.gz -C "$INSTALL_DIR/app"
-  install -m 0644 "$INSTALL_DIR/deploy/cargo-vendor-config.toml" "$cargo_home/config.toml"
+  render "$INSTALL_DIR/deploy/cargo-vendor-config.toml" > "$cargo_home/config.toml"
+  chmod 0644 "$cargo_home/config.toml"
 else
   install -m 0644 "$INSTALL_DIR/deploy/cargo-config.toml" "$cargo_home/config.toml"
 fi
@@ -107,4 +110,4 @@ echo "  Nginx 片段：$nginx_snippet"
 if [[ -z "$SITE_VHOST_CONF" ]]; then
   echo "  请在目标站点的 server 块中加入：include $nginx_snippet;"
 fi
-echo "  访问地址：https://${SERVER_HOST}/paperlog/"
+echo "  访问地址：https://${SERVER_HOST}/paperlog/  （SERVER_HOST 未设置，请自行替换）"
