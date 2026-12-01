@@ -31,7 +31,7 @@ npm ci
 npm run dev:all
 ```
 
-打开 **http://localhost:4173**，API 位于 **http://localhost:8787**。`dev:all` 会同时拉起 Vite 和 `cargo run -p paperlog-server`，并等待健康检查；Ctrl+C 停止两端。若系统已有 Rust/Node，直接可用；本机隔离工具链位于 `.toolchains/` 时脚本也会自动探测。
+打开 `http://localhost:4173`，API 位于 `http://localhost:8787`。`dev:all` 会同时拉起 Vite 和 `cargo run -p paperlog-server`，并等待健康检查；Ctrl+C 停止两端。若系统已有 Rust/Node，直接可用；本机隔离工具链位于 `.toolchains/` 时脚本也会自动探测。
 
 数据默认写入 `data/`（SQLite 与加密对象），已忽略出 Git。要验证干净启动：停止残留进程，删除 `node_modules` 后重新 `npm ci`，再执行 `npm run dev:all`；不要删除 `data/`，否则已有账号无法登录。
 
@@ -113,7 +113,7 @@ npx tauri android build -- --apk
 - `apps/web/src/core/`：纯 TypeScript 文档、加密、合并、统计与导出。
 - `apps/web/src/platform/web.ts`：浏览器实现；绝不 import Tauri API。
 - `apps/web/src/platform/tauri.ts`：复用云同步并覆盖系统安全存储。
-- `apps/server/`：axum、SQLite、版本同步、WebSocket 和本地 ObjectStore。
+- `apps/server/`：axum、SQLite、版本同步、WebSocket 和按用户隔离的本地附件目录。
 - `crates/paperlog-core/`：与 WebCrypto 对拍的 AES-256-GCM/PBKDF2 实现。
 - `apps/desktop/`：Tauri 2、系统钥匙串、Android Keystore 与 Gradle 工程。
 
